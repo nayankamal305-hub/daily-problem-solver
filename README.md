@@ -52,7 +52,7 @@ python3 -m http.server 8000
 
 ## Build the Android app locally
 
-Requires Node 20, JDK 17 and the Android SDK:
+Requires Node 20, JDK 21 and the Android SDK:
 
 ```bash
 npm ci
