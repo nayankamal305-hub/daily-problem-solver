@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Daily Problem Solver</title>
+  <meta name="description" content="One problem a day - math, logic, coding and aptitude. Build a streak, one day at a time." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Daily Problem Solver</h1>
+        <p class="tagline">One problem a day. Math, logic, coding, aptitude.</p>
+      </div>
+      <div class="streak" title="Days solved in a row">
+        <span class="streak-num" id="streakNum">0</span>
+        <span class="streak-label">day streak</span>
+      </div>
+    </header>
+
+    <section class="card" id="problemCard">
+      <div class="card-head">
+        <span class="pill" id="categoryPill">Math</span>
+        <span class="date" id="problemDate"></span>
+      </div>
+      <h2 id="problemTitle"></h2>
+      <p class="question" id="problemQuestion"></p>
+
+      <div class="controls">
+        <input type="text" id="answerInput" placeholder="Your answer" autocomplete="off" />
+        <button class="btn primary" id="checkBtn">Check</button>
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+
+      <div class="extras">
+        <button class="btn ghost" id="hintBtn">Hint</button>
+        <button class="btn ghost" id="solutionBtn">Show solution</button>
+        <button class="btn ghost hidden" id="shareBtn">Copy result</button>
+      </div>
+
+      <p class="hint hidden" id="hintBox"></p>
+      <div class="solution hidden" id="solutionBox">
+        <h3>Solution</h3>
+        <p id="solutionText"></p>
+      </div>
+    </section>
+
+    <section class="archive">
+      <h2>Past two weeks</h2>
+      <ul id="archiveList"></ul>
+    </section>
+
+    <footer>
+      <p>Progress is stored only in your browser. No account, no tracking.</p>
+    </footer>
+  </main>
+
+  <script src="./problems.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

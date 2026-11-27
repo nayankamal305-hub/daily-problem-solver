@@ -1,0 +1,251 @@
+// Daily Problem Solver - no backend, progress lives in localStorage.
+(function () {
+  "use strict";
+
+  var MS_PER_DAY = 24 * 60 * 60 * 1000;
+  var STORE_KEY = "dps.progress.v1";
+
+  var els = {
+    streakNum: document.getElementById("streakNum"),
+    categoryPill: document.getElementById("categoryPill"),
+    problemDate: document.getElementById("problemDate"),
+    problemTitle: document.getElementById("problemTitle"),
+    problemQuestion: document.getElementById("problemQuestion"),
+    answerInput: document.getElementById("answerInput"),
+    checkBtn: document.getElementById("checkBtn"),
+    feedback: document.getElementById("feedback"),
+    hintBtn: document.getElementById("hintBtn"),
+    solutionBtn: document.getElementById("solutionBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    hintBox: document.getElementById("hintBox"),
+    solutionBox: document.getElementById("solutionBox"),
+    solutionText: document.getElementById("solutionText"),
+    archiveList: document.getElementById("archiveList")
+  };
+
+  // --- date helpers -------------------------------------------------------
+
+  function dayIndex(date) {
+    // Local midnight, so the problem flips at midnight in the user's timezone.
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    return Math.floor(d.getTime() / MS_PER_DAY);
+  }
+
+  function dateForIndex(idx) {
+    return new Date(idx * MS_PER_DAY);
+  }
+
+  function problemForDay(idx) {
+    var n = PROBLEMS.length;
+    return PROBLEMS[((idx % n) + n) % n];
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString(undefined, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  // --- stored progress ----------------------------------------------------
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return { solved: {}, gaveUp: {}, streak: 0, lastSolvedDay: null };
+      var data = JSON.parse(raw);
+      data.solved = data.solved || {};
+      data.gaveUp = data.gaveUp || {};
+      data.streak = data.streak || 0;
+      if (data.lastSolvedDay === undefined) data.lastSolvedDay = null;
+      return data;
+    } catch (e) {
+      return { solved: {}, gaveUp: {}, streak: 0, lastSolvedDay: null };
+    }
+  }
+
+  function saveProgress(data) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // Private mode or quota: the app still works, it just won't persist.
+    }
+  }
+
+  function recomputeStreak(data, todayIdx) {
+    // Streak counts consecutive solved days ending today or yesterday.
+    var end = data.solved[todayIdx] ? todayIdx : todayIdx - 1;
+    var streak = 0;
+    while (data.solved[end]) {
+      streak += 1;
+      end -= 1;
+    }
+    data.streak = streak;
+  }
+
+  // --- answer checking ----------------------------------------------------
+
+  function normalize(text) {
+    return String(text)
+      .toLowerCase()
+      .trim()
+      .replace(/[.,!?\u20B9$]/g, "") // punctuation, rupee and dollar signs
+      .replace(/,/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function isCorrect(given, expected) {
+    var g = normalize(given);
+    var e = normalize(expected);
+    if (g === e) return true;
+    var gn = parseFloat(g);
+    var en = parseFloat(e);
+    return !isNaN(gn) && !isNaN(en) && Math.abs(gn - en) < 1e-9;
+  }
+
+  // --- rendering ----------------------------------------------------------
+
+  var currentDay = dayIndex(new Date());
+  var viewingDay = currentDay;
+  var progress = loadProgress();
+
+  function renderStreak() {
+    recomputeStreak(progress, currentDay);
+    saveProgress(progress);
+    els.streakNum.textContent = String(progress.streak);
+  }
+
+  function renderProblem(idx) {
+    var p = problemForDay(idx);
+    viewingDay = idx;
+
+    els.categoryPill.textContent = p.category;
+    els.problemDate.textContent = formatDate(dateForIndex(idx)) +
+      (idx === currentDay ? " - today" : "");
+    els.problemTitle.textContent = p.title;
+    els.problemQuestion.textContent = p.question;
+
+    els.answerInput.value = "";
+    els.feedback.textContent = "";
+    els.feedback.className = "feedback";
+    els.hintBox.classList.add("hidden");
+    els.solutionBox.classList.add("hidden");
+    els.shareBtn.classList.add("hidden");
+    els.hintBtn.classList.remove("hidden");
+    els.solutionBtn.classList.remove("hidden");
+    els.answerInput.disabled = false;
+    els.checkBtn.disabled = false;
+
+    if (progress.solved[idx]) {
+      markSolved(false);
+    } else if (progress.gaveUp[idx]) {
+      showSolution(true);
+    }
+    renderArchive();
+  }
+
+  function markSolved(fresh) {
+    els.feedback.textContent = fresh ? "Correct. Streak updated - see you tomorrow." : "Already solved.";
+    els.feedback.classList.add("good");
+    els.answerInput.disabled = true;
+    els.checkBtn.disabled = true;
+    els.solutionBox.classList.remove("hidden");
+    els.solutionText.textContent = problemForDay(viewingDay).solution;
+    if (viewingDay === currentDay) els.shareBtn.classList.remove("hidden");
+  }
+
+  function showSolution(gaveUpNow) {
+    var p = problemForDay(viewingDay);
+    els.solutionBox.classList.remove("hidden");
+    els.solutionText.textContent = p.solution;
+    els.solutionBtn.classList.add("hidden");
+    els.answerInput.disabled = true;
+    els.checkBtn.disabled = true;
+    if (gaveUpNow && viewingDay === currentDay) {
+      progress.gaveUp[viewingDay] = true;
+      saveProgress(progress);
+      els.feedback.textContent = "Solution shown - today's problem won't count toward the streak.";
+      els.feedback.classList.add("muted");
+    }
+  }
+
+  function renderArchive() {
+    els.archiveList.innerHTML = "";
+    for (var i = 1; i <= 14; i += 1) {
+      var idx = currentDay - i;
+      var p = problemForDay(idx);
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.className = "archive-item";
+      var state = progress.solved[idx] ? "solved" : (progress.gaveUp[idx] ? "seen" : "missed");
+      btn.innerHTML =
+        '<span class="archive-date">' + formatDate(dateForIndex(idx)) + "</span>" +
+        '<span class="archive-title">' + p.title + "</span>" +
+        '<span class="archive-state ' + state + '">' + state + "</span>";
+      btn.addEventListener("click", function (dayIdx) {
+        return function () { renderProblem(dayIdx); };
+      }(idx));
+      li.appendChild(btn);
+      els.archiveList.appendChild(li);
+    }
+  }
+
+  // --- events -------------------------------------------------------------
+
+  function checkAnswer() {
+    var given = els.answerInput.value;
+    if (!given.trim()) {
+      els.feedback.textContent = "Type an answer first.";
+      els.feedback.className = "feedback muted";
+      return;
+    }
+    var p = problemForDay(viewingDay);
+    if (isCorrect(given, p.answer)) {
+      if (viewingDay === currentDay && !progress.solved[viewingDay]) {
+        progress.solved[viewingDay] = true;
+        delete progress.gaveUp[viewingDay];
+        saveProgress(progress);
+        renderStreak();
+      }
+      markSolved(true);
+    } else {
+      els.feedback.textContent = "Not quite. Try again or take the hint.";
+      els.feedback.className = "feedback bad";
+    }
+  }
+
+  els.checkBtn.addEventListener("click", checkAnswer);
+  els.answerInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") checkAnswer();
+  });
+
+  els.hintBtn.addEventListener("click", function () {
+    els.hintBox.textContent = problemForDay(viewingDay).hint;
+    els.hintBox.classList.remove("hidden");
+  });
+
+  els.solutionBtn.addEventListener("click", function () {
+    showSolution(true);
+  });
+
+  els.shareBtn.addEventListener("click", function () {
+    var text = "Daily Problem Solver - " + formatDate(dateForIndex(currentDay)) +
+      ": solved. Streak: " + progress.streak + " day" + (progress.streak === 1 ? "" : "s") + ".";
+    function done() {
+      els.shareBtn.textContent = "Copied";
+      setTimeout(function () { els.shareBtn.textContent = "Copy result"; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      done();
+    }
+  });
+
+  // --- init ---------------------------------------------------------------
+
+  renderStreak();
+  renderProblem(currentDay);
+})();
