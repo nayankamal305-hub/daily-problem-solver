@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#1d4ed8" />
   <title>Daily Problem Solver</title>
   <meta name="description" content="One problem a day - math, logic, coding and aptitude. Build a streak, one day at a time." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -61,5 +64,12 @@
 
   <script src="./problems.js"></script>
   <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

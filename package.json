@@ -1,0 +1,17 @@
+{
+  "name": "daily-problem-solver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One problem a day - math, logic, coding and aptitude. PWA + Android (Capacitor).",
+  "scripts": {
+    "sync": "cap sync android",
+    "build:apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/core": "^7.4.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4"
+  }
+}

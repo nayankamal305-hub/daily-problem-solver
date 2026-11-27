@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Daily Problem Solver</string>
+    <string name="title_activity_main">Daily Problem Solver</string>
+    <string name="package_name">com.nayankamal305.dailyproblemsolver</string>
+    <string name="custom_url_scheme">com.nayankamal305.dailyproblemsolver</string>
+</resources>
