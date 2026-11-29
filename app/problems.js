@@ -320,5 +320,86 @@ const PROBLEMS = [
     hint: "Favourable outcomes over total outcomes.",
     answer: "60",
     solution: "3 red out of 5 total: 3/5 = 0.6 = 60%."
+  },
+  {
+    category: "Math",
+    title: "Marked price",
+    question: "A shopkeeper marks an item 40% above cost and then gives a 10% discount. What is the profit percent?",
+    hint: "Take cost as 100, apply the markup, then the discount.",
+    answer: "26",
+    solution: "Cost 100, marked 140, sold at 140 x 0.9 = 126. Profit = 26%."
+  },
+  {
+    category: "Math",
+    title: "Odd average",
+    question: "What is the average of the first 10 odd numbers?",
+    hint: "The sum of the first n odd numbers is n squared.",
+    answer: "10",
+    solution: "Sum of first 10 odd numbers = 10 x 10 = 100. Average = 100 / 10 = 10."
+  },
+  {
+    category: "Math",
+    title: "LCM",
+    question: "What is the LCM of 12 and 18?",
+    hint: "Prime factors: 12 = 2^2 x 3, 18 = 2 x 3^2.",
+    answer: "36",
+    solution: "LCM = 2^2 x 3^2 = 4 x 9 = 36."
+  },
+  {
+    category: "Logic",
+    title: "Age puzzle",
+    question: "Ravi is 3 times as old as his son. In 12 years he will be twice as old as his son. How old is the son now?",
+    hint: "Set up 3x + 12 = 2(x + 12).",
+    answer: "12",
+    solution: "3x + 12 = 2x + 24, so x = 12. The son is 12 now (Ravi is 36; in 12 years 48 = 2 x 24)."
+  },
+  {
+    category: "Logic",
+    title: "Clock overlap",
+    question: "How many times do the hour and minute hands of a clock overlap in 12 hours?",
+    hint: "They overlap about every 65 minutes, not every 60.",
+    answer: "11",
+    solution: "The hands overlap 11 times in 12 hours (roughly every 65.45 minutes): about 12:00, 1:05, 2:11, and so on."
+  },
+  {
+    category: "Logic",
+    title: "Family tree",
+    question: "A is B's sister. C is B's mother. D is C's father. How is A related to D?",
+    hint: "A and B share the same mother.",
+    answer: "granddaughter",
+    solution: "C is A's mother too, and D is C's father, so D is A's grandfather. A is D's granddaughter."
+  },
+  {
+    category: "Coding",
+    title: "Slice",
+    question: "In Python, what does the string 'hello'[1:4] return?",
+    hint: "Slicing starts at index 1 and stops before index 4.",
+    answer: "ell",
+    solution: "Indexes 1, 2, 3 are e, l, l, so 'hello'[1:4] is 'ell'."
+  },
+  {
+    category: "Coding",
+    title: "Range steps",
+    question: "In Python, how many times does the loop 'for i in range(3, 10, 3)' run?",
+    hint: "List the values: start at 3, step 3, stop before 10.",
+    answer: "3",
+    solution: "The values are 3, 6, 9, so the loop body runs 3 times."
+  },
+  {
+    category: "Aptitude",
+    title: "Platform crossing",
+    question: "A 300 m long train running at 54 km/h crosses a 150 m long platform. How many seconds does it take?",
+    hint: "Total distance is train plus platform; convert km/h to m/s.",
+    answer: "30",
+    solution: "54 km/h = 15 m/s. Distance = 300 + 150 = 450 m. Time = 450 / 15 = 30 s."
+  },
+  {
+    category: "Aptitude",
+    title: "Simple interest",
+    question: "What is the simple interest (in rupees) on Rs 5000 at 8% per year for 3 years?",
+    hint: "SI = P x R x T / 100.",
+    answer: "1200",
+    solution: "SI = 5000 x 8 x 3 / 100 = 1200 rupees."
   }
 ];
+

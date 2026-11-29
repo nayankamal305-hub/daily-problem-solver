@@ -7,6 +7,7 @@
 
   var els = {
     streakNum: document.getElementById("streakNum"),
+    solvedNum: document.getElementById("solvedNum"),
     categoryPill: document.getElementById("categoryPill"),
     problemDate: document.getElementById("problemDate"),
     problemTitle: document.getElementById("problemTitle"),
@@ -115,6 +116,7 @@
     recomputeStreak(progress, currentDay);
     saveProgress(progress);
     els.streakNum.textContent = String(progress.streak);
+    els.solvedNum.textContent = String(Object.keys(progress.solved).length);
   }
 
   function renderProblem(idx) {
