@@ -41,25 +41,31 @@ jobs:
       - name: Sync web app into Android project
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Restore release signing key
+        run: |
+          echo "${{ secrets.DPS_KS_B64 }}" | base64 -d > "$RUNNER_TEMP/dps.jks"
+          echo "KS_FILE=$RUNNER_TEMP/dps.jks" >> "$GITHUB_ENV"
+          echo "KS_PASS=${{ secrets.DPS_KS_PASS }}" >> "$GITHUB_ENV"
+
+      - name: Build release APK and AAB
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease bundleRelease --no-daemon
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk daily-problem-solver.apk
+      - name: Collect files
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk daily-problem-solver.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab daily-problem-solver.aab
 
-      - name: Attach APK to the android-latest release
+      - name: Attach to the android-latest release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
-          name: Android APK (latest main)
+          name: Android release build (latest main)
           body: |
-            Debug-signed APK of the latest main build. Sideload it on Android:
-            download, open, and allow "install from unknown sources" when prompted.
-
-            This is a debug build signed with the Android debug key. It is fine for
-            personal use and testing. It cannot be uploaded to the Play Store; that
-            needs a release-signed AAB and a Play Console developer account.
-          files: daily-problem-solver.apk
+            Release-signed with a stable key (same key for every update). APK for sideloading
+            and for Indus Appstore / Galaxy Store, AAB for stores that take bundles.
+          files: |
+            daily-problem-solver.apk
+            daily-problem-solver.aab

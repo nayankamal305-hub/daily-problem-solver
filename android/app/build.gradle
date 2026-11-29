@@ -7,8 +7,8 @@ android {
         applicationId "com.nayankamal305.dailyproblemsolver"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        stable {
+            def ksFile = System.getenv("KS_FILE")
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv("KS_PASS")
+                keyAlias "dps"
+                keyPassword System.getenv("KS_PASS")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("KS_FILE")) { signingConfig signingConfigs.stable }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
