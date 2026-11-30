@@ -4,7 +4,7 @@ One problem a day - math, logic, coding and aptitude. Answer it, build a
 streak, and browse the past two weeks from the archive. No account, no
 tracking; progress stays on your device.
 
-**Live web app:** https://daily-problem-solver.netlify.app
+**Live web app:** https://daily-problem-solver.pages.dev
 
 **Android APK:** [Download daily-problem-solver.apk](https://github.com/nayankamal305-hub/daily-problem-solver/releases/download/android-latest/daily-problem-solver.apk)
 ([all releases](https://github.com/nayankamal305-hub/daily-problem-solver/releases))
