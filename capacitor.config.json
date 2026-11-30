@@ -2,5 +2,19 @@
   "appId": "com.nayankamal305.dailyproblemsolver",
   "appName": "Daily Problem Solver",
   "webDir": "app",
-  "backgroundColor": "#f6f7fb"
+  "backgroundColor": "#f6f7fb",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 800,
+      "backgroundColor": "#f6f7fb"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample"
+    }
+  }
 }
