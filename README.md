@@ -38,7 +38,7 @@ Console developer account.
 - **CI:** `.github/workflows/android.yml` builds the debug APK on every push
   to `main` and attaches it to the
   [`android-latest` release](https://github.com/nayankamal305-hub/daily-problem-solver/releases/tag/android-latest).
-- **Hosting:** the `app/` folder is deployed to Netlify (see `netlify.toml`).
+- **Hosting:** the `app/` folder is deployed to Cloudflare Pages (`wrangler pages deploy app`).
 
 ## Run locally
 
