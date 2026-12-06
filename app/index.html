@@ -31,6 +31,10 @@
     </header>
 
     <section class="card" id="problemCard">
+      <div class="practice-banner hidden" id="practiceBanner">
+        Practice mode - answers here don't change your streak or solved count.
+        <button class="btn ghost small" id="exitPracticeBtn">Back to today</button>
+      </div>
       <div class="card-head">
         <span class="pill" id="categoryPill">Math</span>
         <span class="date" id="problemDate"></span>
@@ -56,6 +60,11 @@
         <h3>Solution</h3>
         <p id="solutionText"></p>
       </div>
+    </section>
+
+    <section class="practice-start">
+      <button class="btn ghost" id="practiceBtn">Practice a random problem</button>
+      <p class="practice-note">Warm up on any problem from the bank. No streak risk.</p>
     </section>
 
     <section class="archive">

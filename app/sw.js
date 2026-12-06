@@ -1,6 +1,6 @@
 // Offline cache for Daily Problem Solver.
 // Cache-first for app shell files, network fallback kept simple on purpose.
-const CACHE_NAME = "dps-v2";
+const CACHE_NAME = "dps-v3";
 const ASSETS = [
   "./",
   "./index.html",

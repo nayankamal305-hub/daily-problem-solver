@@ -21,7 +21,10 @@
     hintBox: document.getElementById("hintBox"),
     solutionBox: document.getElementById("solutionBox"),
     solutionText: document.getElementById("solutionText"),
-    archiveList: document.getElementById("archiveList")
+    archiveList: document.getElementById("archiveList"),
+    practiceBtn: document.getElementById("practiceBtn"),
+    practiceBanner: document.getElementById("practiceBanner"),
+    exitPracticeBtn: document.getElementById("exitPracticeBtn")
   };
 
   // --- date helpers -------------------------------------------------------
@@ -111,6 +114,11 @@
   var currentDay = dayIndex(new Date());
   var viewingDay = currentDay;
   var progress = loadProgress();
+  var practiceProblem = null;
+
+  function currentProblem() {
+    return practiceProblem || problemForDay(viewingDay);
+  }
 
   function renderStreak() {
     recomputeStreak(progress, currentDay);
@@ -122,6 +130,8 @@
   function renderProblem(idx) {
     var p = problemForDay(idx);
     viewingDay = idx;
+    practiceProblem = null;
+    els.practiceBanner.classList.add("hidden");
 
     els.categoryPill.textContent = p.category;
     els.problemDate.textContent = formatDate(dateForIndex(idx)) +
@@ -159,13 +169,13 @@
   }
 
   function showSolution(gaveUpNow) {
-    var p = problemForDay(viewingDay);
+    var p = currentProblem();
     els.solutionBox.classList.remove("hidden");
     els.solutionText.textContent = p.solution;
     els.solutionBtn.classList.add("hidden");
     els.answerInput.disabled = true;
     els.checkBtn.disabled = true;
-    if (gaveUpNow && viewingDay === currentDay) {
+    if (gaveUpNow && !practiceProblem && viewingDay === currentDay) {
       progress.gaveUp[viewingDay] = true;
       saveProgress(progress);
       els.feedback.textContent = "Solution shown - today's problem won't count toward the streak.";
@@ -196,6 +206,32 @@
 
   // --- events -------------------------------------------------------------
 
+  function startPractice() {
+    var todays = problemForDay(currentDay);
+    var pick = todays;
+    while (pick === todays || (practiceProblem && pick === practiceProblem)) {
+      pick = PROBLEMS[Math.floor(Math.random() * PROBLEMS.length)];
+    }
+    practiceProblem = pick;
+
+    els.categoryPill.textContent = pick.category;
+    els.problemDate.textContent = "Practice round";
+    els.problemTitle.textContent = pick.title;
+    els.problemQuestion.textContent = pick.question;
+    els.answerInput.value = "";
+    els.answerInput.disabled = false;
+    els.checkBtn.disabled = false;
+    els.feedback.textContent = "";
+    els.feedback.className = "feedback";
+    els.hintBox.classList.add("hidden");
+    els.solutionBox.classList.add("hidden");
+    els.shareBtn.classList.add("hidden");
+    els.hintBtn.classList.remove("hidden");
+    els.solutionBtn.classList.remove("hidden");
+    els.practiceBanner.classList.remove("hidden");
+    els.answerInput.focus();
+  }
+
   function checkAnswer() {
     var given = els.answerInput.value;
     if (!given.trim()) {
@@ -203,8 +239,17 @@
       els.feedback.className = "feedback muted";
       return;
     }
-    var p = problemForDay(viewingDay);
+    var p = currentProblem();
     if (isCorrect(given, p.answer)) {
+      if (practiceProblem) {
+        els.feedback.textContent = "Correct. Practice rounds don't affect your streak.";
+        els.feedback.className = "feedback good";
+        els.answerInput.disabled = true;
+        els.checkBtn.disabled = true;
+        els.solutionBox.classList.remove("hidden");
+        els.solutionText.textContent = p.solution;
+        return;
+      }
       if (viewingDay === currentDay && !progress.solved[viewingDay]) {
         progress.solved[viewingDay] = true;
         delete progress.gaveUp[viewingDay];
@@ -224,7 +269,7 @@
   });
 
   els.hintBtn.addEventListener("click", function () {
-    els.hintBox.textContent = problemForDay(viewingDay).hint;
+    els.hintBox.textContent = currentProblem().hint;
     els.hintBox.classList.remove("hidden");
   });
 
@@ -244,6 +289,11 @@
     } else {
       done();
     }
+  });
+
+  els.practiceBtn.addEventListener("click", startPractice);
+  els.exitPracticeBtn.addEventListener("click", function () {
+    renderProblem(viewingDay);
   });
 
   // --- init ---------------------------------------------------------------
