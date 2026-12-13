@@ -1,6 +1,6 @@
 // Offline cache for Daily Problem Solver.
 // Cache-first for app shell files, network fallback kept simple on purpose.
-const CACHE_NAME = "dps-v4";
+const CACHE_NAME = "dps-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,18 +28,38 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+function cachePut(request, response) {
+  if (!response || !response.ok) return response;
+  const copy = response.clone();
+  caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+  return response;
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (event.request.mode === "navigate") {
+    // Network first, so a new deploy shows up on the next visit.
+    // The cache is only a fallback for when the phone is offline.
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => cachePut(event.request, response))
+        .catch(() =>
+          caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+        )
+    );
+    return;
+  }
+
+  // Static files: answer from the cache, refresh it in the background.
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      });
+      const network = fetch(event.request)
+        .then((response) => cachePut(event.request, response))
+        .catch(() => cached);
+      return cached || network;
     })
   );
 });
