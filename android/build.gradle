@@ -4,6 +4,8 @@ buildscript {
     
     repositories {
         google()
+        // Google's mirror of Maven Central: CI runners hit 429s on repo.maven.apache.org.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
     dependencies {
@@ -20,6 +22,7 @@ apply from: "variables.gradle"
 allprojects {
     repositories {
         google()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
 }
