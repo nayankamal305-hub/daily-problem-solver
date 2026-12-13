@@ -15,6 +15,12 @@ on:
 permissions:
   contents: write
 
+# One APK build at a time: two Gradle runs in parallel trip Maven Central's
+# rate limit (429) and fail the build.
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
