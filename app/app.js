@@ -24,6 +24,8 @@
     archiveList: document.getElementById("archiveList"),
     practiceBtn: document.getElementById("practiceBtn"),
     practiceBanner: document.getElementById("practiceBanner"),
+    practiceBannerText: document.getElementById("practiceBannerText"),
+    practiceCats: document.getElementById("practiceCats"),
     exitPracticeBtn: document.getElementById("exitPracticeBtn")
   };
 
@@ -115,6 +117,7 @@
   var viewingDay = currentDay;
   var progress = loadProgress();
   var practiceProblem = null;
+  var practiceCat = "any";
 
   function currentProblem() {
     return practiceProblem || problemForDay(viewingDay);
@@ -206,12 +209,34 @@
 
   // --- events -------------------------------------------------------------
 
-  function startPractice() {
+  function practicePool() {
+    if (practiceCat === "any") return PROBLEMS.slice();
+    var pool = PROBLEMS.filter(function (p) { return p.category === practiceCat; });
+    return pool.length ? pool : PROBLEMS.slice();
+  }
+
+  function pickPractice(pool) {
+    // Prefer something other than today's problem and the last practice round,
+    // but never loop forever when a category is small.
     var todays = problemForDay(currentDay);
-    var pick = todays;
-    while (pick === todays || (practiceProblem && pick === practiceProblem)) {
-      pick = PROBLEMS[Math.floor(Math.random() * PROBLEMS.length)];
+    var fresh = pool.filter(function (p) { return p !== todays && p !== practiceProblem; });
+    if (!fresh.length) fresh = pool.filter(function (p) { return p !== todays; });
+    if (!fresh.length) fresh = pool;
+    return fresh[Math.floor(Math.random() * fresh.length)];
+  }
+
+  function setPracticeCat(cat) {
+    practiceCat = cat;
+    var chips = els.practiceCats ? els.practiceCats.querySelectorAll(".chip") : [];
+    for (var i = 0; i < chips.length; i += 1) {
+      var on = chips[i].getAttribute("data-cat") === cat;
+      chips[i].classList.toggle("is-on", on);
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+  }
+
+  function startPractice() {
+    var pick = pickPractice(practicePool());
     practiceProblem = pick;
 
     els.categoryPill.textContent = pick.category;
@@ -228,6 +253,8 @@
     els.shareBtn.classList.add("hidden");
     els.hintBtn.classList.remove("hidden");
     els.solutionBtn.classList.remove("hidden");
+    els.practiceBannerText.textContent = "Practice mode (" + pick.category +
+      ") - answers here don't change your streak or solved count.";
     els.practiceBanner.classList.remove("hidden");
     els.answerInput.focus();
   }
@@ -290,6 +317,17 @@
       done();
     }
   });
+
+  if (els.practiceCats) {
+    els.practiceCats.addEventListener("click", function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest(".chip") : null;
+      if (!chip) return;
+      var cat = chip.getAttribute("data-cat");
+      if (!cat) return;
+      setPracticeCat(cat);
+      if (practiceProblem) startPractice();
+    });
+  }
 
   els.practiceBtn.addEventListener("click", startPractice);
   els.exitPracticeBtn.addEventListener("click", function () {

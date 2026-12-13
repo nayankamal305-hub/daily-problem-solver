@@ -5,7 +5,8 @@
   "description": "One problem a day - math, logic, coding and aptitude. PWA + Android (Capacitor).",
   "scripts": {
     "sync": "cap sync android",
-    "build:apk": "cd android && ./gradlew assembleDebug"
+    "build:apk": "cd android && ./gradlew assembleDebug",
+    "test": "node tests/problems.test.mjs && node tests/app-practice.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.4",

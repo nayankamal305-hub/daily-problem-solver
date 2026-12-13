@@ -395,11 +395,11 @@ const PROBLEMS = [
   },
   {
     category: "Aptitude",
-    title: "Simple interest",
-    question: "What is the simple interest (in rupees) on Rs 5000 at 8% per year for 3 years?",
-    hint: "SI = P x R x T / 100.",
-    answer: "1200",
-    solution: "SI = 5000 x 8 x 3 / 100 = 1200 rupees."
+    title: "Profit percentage",
+    question: "A shopkeeper buys an item for Rs 400 and sells it for Rs 500. What is the profit percentage?",
+    hint: "Profit divided by the cost price, times 100.",
+    answer: "25",
+    solution: "Profit = 500 - 400 = 100. 100 / 400 = 0.25, so the profit is 25%."
   }
 ];
 

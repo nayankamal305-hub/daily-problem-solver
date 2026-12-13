@@ -19,11 +19,13 @@ Console developer account.
 
 - A new problem every day, picked by date, so everyone gets the same problem
   on the same day.
-- Four categories: Math, Logic, Coding and Aptitude (40 problems in the bank,
-  rotating on a 40-day cycle).
+- Four categories: Math, Logic, Coding and Aptitude (50 problems in the bank,
+  rotating on a 50-day cycle).
 - One hint per problem, plus a full worked solution.
 - Streak tracking: consecutive solved days, ending today or yesterday.
 - Archive of the past 14 days with solved / seen / missed status.
+- Practice mode: warm up on a random problem from any category, without
+  touching your streak.
 - Copy-result button to share your streak.
 - Works fully offline once loaded (service worker cache).
 

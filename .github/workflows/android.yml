@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Test the problem bank and the app logic
+        run: npm test
+
       - name: Sync web app into Android project
         run: npx cap sync android
 

@@ -32,7 +32,7 @@
 
     <section class="card" id="problemCard">
       <div class="practice-banner hidden" id="practiceBanner">
-        Practice mode - answers here don't change your streak or solved count.
+        <span id="practiceBannerText">Practice mode - answers here don't change your streak or solved count.</span>
         <button class="btn ghost small" id="exitPracticeBtn">Back to today</button>
       </div>
       <div class="card-head">
@@ -63,6 +63,13 @@
     </section>
 
     <section class="practice-start">
+      <div class="chips" id="practiceCats" role="group" aria-label="Practice category">
+        <button class="chip is-on" type="button" data-cat="any" aria-pressed="true">Any</button>
+        <button class="chip" type="button" data-cat="Math" aria-pressed="false">Math</button>
+        <button class="chip" type="button" data-cat="Logic" aria-pressed="false">Logic</button>
+        <button class="chip" type="button" data-cat="Coding" aria-pressed="false">Coding</button>
+        <button class="chip" type="button" data-cat="Aptitude" aria-pressed="false">Aptitude</button>
+      </div>
       <button class="btn ghost" id="practiceBtn">Practice a random problem</button>
       <p class="practice-note">Warm up on any problem from the bank. No streak risk.</p>
     </section>
