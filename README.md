@@ -23,6 +23,8 @@ Console developer account.
   rotating on a 50-day cycle).
 - One hint per problem, plus a full worked solution.
 - Streak tracking: consecutive solved days, ending today or yesterday.
+- Progress card: best streak, days solved, this week, and how many problems
+  you have solved in each category.
 - Archive of the past 14 days with solved / seen / missed status.
 - Practice mode: warm up on a random problem from any category, without
   touching your streak.

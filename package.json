@@ -6,7 +6,7 @@
   "scripts": {
     "sync": "cap sync android",
     "build:apk": "cd android && ./gradlew assembleDebug",
-    "test": "node tests/problems.test.mjs && node tests/app-practice.test.mjs"
+    "test": "node tests/problems.test.mjs && node tests/app-practice.test.mjs && node tests/progress.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.4",

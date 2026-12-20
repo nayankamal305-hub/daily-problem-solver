@@ -314,3 +314,59 @@ footer {
   .archive-item { grid-template-columns: 1fr auto; }
   .archive-date { display: none; }
 }
+
+.progress {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.progress h2 { margin: 0 0 0.8rem; font-size: 1.05rem; }
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.pstat { display: flex; flex-direction: column; }
+
+.pnum { font-size: 1.35rem; font-weight: 700; color: var(--brand-dark); }
+
+.plabel { font-size: 0.75rem; color: var(--muted); }
+
+.week { display: flex; gap: 0.35rem; margin-bottom: 0.9rem; }
+
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #eef2f9;
+}
+
+.dot.on { background: var(--good); border-color: var(--good); }
+
+.by-category {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.by-category li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.cat-count { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 420px) {
+  .progress-stats { grid-template-columns: 1fr 1fr; }
+}

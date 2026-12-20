@@ -22,6 +22,11 @@
     solutionBox: document.getElementById("solutionBox"),
     solutionText: document.getElementById("solutionText"),
     archiveList: document.getElementById("archiveList"),
+    bestStreak: document.getElementById("bestStreak"),
+    totalSolved: document.getElementById("totalSolved"),
+    weekSolved: document.getElementById("weekSolved"),
+    weekDots: document.getElementById("weekDots"),
+    categoryStats: document.getElementById("categoryStats"),
     practiceBtn: document.getElementById("practiceBtn"),
     practiceBanner: document.getElementById("practiceBanner"),
     practiceBannerText: document.getElementById("practiceBannerText"),
@@ -91,6 +96,81 @@
     data.streak = streak;
   }
 
+  // --- progress ------------------------------------------------------------
+
+  function solvedDays(data) {
+    return Object.keys(data.solved || {})
+      .map(Number)
+      .filter(function (n) { return !isNaN(n); })
+      .sort(function (a, b) { return a - b; });
+  }
+
+  function longestStreak(days) {
+    var best = 0;
+    var run = 0;
+    var previous = null;
+    for (var i = 0; i < days.length; i += 1) {
+      run = previous !== null && days[i] === previous + 1 ? run + 1 : 1;
+      if (run > best) best = run;
+      previous = days[i];
+    }
+    return best;
+  }
+
+  function categoryCounts(days) {
+    var counts = {};
+    days.forEach(function (day) {
+      var category = problemForDay(day).category;
+      counts[category] = (counts[category] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function weekDays(data) {
+    var out = [];
+    for (var i = 6; i >= 0; i -= 1) {
+      out.push({ day: currentDay - i, solved: Boolean(data.solved[currentDay - i]) });
+    }
+    return out;
+  }
+
+  function renderProgress() {
+    var days = solvedDays(progress);
+    if (els.bestStreak) els.bestStreak.textContent = String(longestStreak(days));
+    if (els.totalSolved) els.totalSolved.textContent = String(days.length);
+
+    var week = weekDays(progress);
+    var solvedThisWeek = week.filter(function (d) { return d.solved; }).length;
+    if (els.weekSolved) els.weekSolved.textContent = String(solvedThisWeek);
+
+    if (els.weekDots) {
+      els.weekDots.innerHTML = "";
+      week.forEach(function (entry) {
+        var dot = document.createElement("span");
+        dot.className = "dot" + (entry.solved ? " on" : "");
+        dot.title = formatDate(dateForIndex(entry.day)) + (entry.solved ? " - solved" : " - not solved");
+        dot.setAttribute("aria-label", dot.title);
+        els.weekDots.appendChild(dot);
+      });
+    }
+
+    if (els.categoryStats) {
+      var counts = categoryCounts(days);
+      var totals = {};
+      PROBLEMS.forEach(function (p) {
+        totals[p.category] = (totals[p.category] || 0) + 1;
+      });
+      els.categoryStats.innerHTML = "";
+      Object.keys(totals).forEach(function (category) {
+        var item = document.createElement("li");
+        var got = counts[category] || 0;
+        item.innerHTML = '<span class="cat">' + category + '</span>' +
+          '<span class="cat-count">' + got + " / " + totals[category] + "</span>";
+        els.categoryStats.appendChild(item);
+      });
+    }
+  }
+
   // --- answer checking ----------------------------------------------------
 
   function normalize(text) {
@@ -128,6 +208,7 @@
     saveProgress(progress);
     els.streakNum.textContent = String(progress.streak);
     els.solvedNum.textContent = String(Object.keys(progress.solved).length);
+    renderProgress();
   }
 
   function renderProblem(idx) {
